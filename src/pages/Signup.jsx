@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { UserAuth } from "../context/AuthContext";
 import { useNavigate, Link } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -13,6 +14,8 @@ export default function Signup() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   // Track whether the registration is complete but pending email verification
   const [isRegistered, setIsRegistered] = useState(false);
 
@@ -289,15 +292,24 @@ export default function Signup() {
             >
               Password
             </label>
-            <input
-              type="password"
-              id="password"
-              placeholder="••••••••"
-              className="w-full bg-gray-100 border border-transparent rounded-[10px] px-4 py-3.5 text-[15px] text-gray-800 placeholder-gray-400 focus:bg-white focus:border-[#F24E05] focus:ring-4 focus:ring-[#F24E05]/10 outline-none transition-all duration-200"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                id="password"
+                placeholder="••••••••"
+                className="w-full bg-gray-100 border border-transparent rounded-[10px] px-4 py-3.5 pr-12 text-[15px] text-gray-800 placeholder-gray-400 focus:bg-white focus:border-[#F24E05] focus:ring-4 focus:ring-[#F24E05]/10 outline-none transition-all duration-200"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-col gap-2">
@@ -307,15 +319,24 @@ export default function Signup() {
             >
               Confirm Password
             </label>
-            <input
-              type="password"
-              id="confirmPassword"
-              placeholder="••••••••"
-              className="w-full bg-gray-100 border border-transparent rounded-[10px] px-4 py-3.5 text-[15px] text-gray-800 placeholder-gray-400 focus:bg-white focus:border-[#F24E05] focus:ring-4 focus:ring-[#F24E05]/10 outline-none transition-all duration-200"
-              required
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-            />
+            <div className="relative">
+              <input
+                type={showConfirmPassword ? "text" : "password"}
+                id="confirmPassword"
+                placeholder="••••••••"
+                className="w-full bg-gray-100 border border-transparent rounded-[10px] px-4 py-3.5 pr-12 text-[15px] text-gray-800 placeholder-gray-400 focus:bg-white focus:border-[#F24E05] focus:ring-4 focus:ring-[#F24E05]/10 outline-none transition-all duration-200"
+                required
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              >
+                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           <button

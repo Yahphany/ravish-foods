@@ -1,5 +1,6 @@
 import React, { useContext } from "react";
 import Header from "./Header";
+import Footer from "./Footer";
 import { CartContext } from "../context/CartContext";
 import { Bell } from "lucide-react";
 
@@ -10,6 +11,7 @@ export default function Layout({ children }) {
     <div className="relative">
       <Header />
       {children}
+      <Footer />
 
       {/* Global Real-time Notification Toast */}
       {toastMessage && (

@@ -2,6 +2,7 @@ import React from "react";
 import { UserAuth } from "../context/AuthContext";
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -14,6 +15,7 @@ export default function Login() {
   // UI feedback states
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false); // boolean, not string
+  const [showPassword, setShowPassword] = useState(false);
 
   // Pull signInUser and session from the global auth context
   const { session, signInUser } = UserAuth();
@@ -171,20 +173,34 @@ export default function Login() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <label
-              htmlFor="password"
-              className="text-sm font-semibold text-gray-800"
-            >
-              Password
-            </label>
-            <input
-              type="password"
-              id="password"
-              placeholder="••••••••"
-              className="w-full bg-gray-100 border border-transparent rounded-[10px] px-4 py-3.5 text-[15px] text-gray-800 placeholder-gray-400 focus:bg-white focus:border-[#F24E05] focus:ring-4 focus:ring-[#F24E05]/10 outline-none transition-all duration-200"
-              required
-              onChange={(e) => setPassword(e.target.value)}
-            />
+            <div className="flex justify-between items-center">
+              <label
+                htmlFor="password"
+                className="text-sm font-semibold text-gray-800"
+              >
+                Password
+              </label>
+              <Link to="#" className="text-xs font-semibold text-[#F24E05] hover:text-[#D94100] transition-colors">
+                Forgot Password?
+              </Link>
+            </div>
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                id="password"
+                placeholder="••••••••"
+                className="w-full bg-gray-100 border border-transparent rounded-[10px] px-4 py-3.5 pr-12 text-[15px] text-gray-800 placeholder-gray-400 focus:bg-white focus:border-[#F24E05] focus:ring-4 focus:ring-[#F24E05]/10 outline-none transition-all duration-200"
+                required
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              <button
+                type="button"
+                className="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                onClick={() => setShowPassword(!showPassword)}
+              >
+                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+              </button>
+            </div>
           </div>
 
           <button

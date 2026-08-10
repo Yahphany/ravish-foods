@@ -13,6 +13,8 @@ import {
   Truck,
   CheckCircle2,
   AlertCircle,
+  Clock,
+  Tag
 } from "lucide-react";
 
 export default function Cart() {
@@ -182,9 +184,9 @@ export default function Cart() {
               {/* Cart Items List */}
               <div className="lg:col-span-2 space-y-4">
                 {cart.map((item) => (
+                  <div key={item.id} className="flex flex-col mb-4">
                   <div
-                    key={item.id}
-                    className="rounded-3xl bg-white p-5 border border-black/[0.02] shadow-sm flex items-center gap-4 transition hover:shadow-md"
+                    className="rounded-t-3xl bg-white p-5 border border-black/[0.02] shadow-sm flex items-center gap-4 transition hover:shadow-md z-10"
                   >
                     {item.image && (
                       <img
@@ -206,27 +208,29 @@ export default function Cart() {
                     </div>
 
                     {/* Quantity Controls */}
-                    <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-full p-1.5">
-                      <button
-                        onClick={() =>
-                          handleQuantityChange(item.id, item.quantity, -1)
-                        }
-                        disabled={item.quantity <= 1}
-                        className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-gray-600 hover:text-orange-500 hover:shadow-sm disabled:opacity-40 transition cursor-pointer border border-gray-100"
-                      >
-                        <Minus size={14} />
-                      </button>
-                      <span className="text-sm font-bold text-gray-800 w-4 text-center">
-                        {item.quantity}
-                      </span>
-                      <button
-                        onClick={() =>
-                          handleQuantityChange(item.id, item.quantity, 1)
-                        }
-                        className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-gray-600 hover:text-orange-500 hover:shadow-sm transition cursor-pointer border border-gray-100"
-                      >
-                        <Plus size={14} />
-                      </button>
+                    <div className="flex flex-col gap-3 items-end">
+                      <div className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-full p-1.5">
+                        <button
+                          onClick={() =>
+                            handleQuantityChange(item.id, item.quantity, -1)
+                          }
+                          disabled={item.quantity <= 1}
+                          className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-gray-600 hover:text-orange-500 hover:shadow-sm disabled:opacity-40 transition cursor-pointer border border-gray-100"
+                        >
+                          <Minus size={14} />
+                        </button>
+                        <span className="text-sm font-bold text-gray-800 w-4 text-center">
+                          {item.quantity}
+                        </span>
+                        <button
+                          onClick={() =>
+                            handleQuantityChange(item.id, item.quantity, 1)
+                          }
+                          className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-gray-600 hover:text-orange-500 hover:shadow-sm transition cursor-pointer border border-gray-100"
+                        >
+                          <Plus size={14} />
+                        </button>
+                      </div>
                     </div>
 
                     {/* Delete Item */}
@@ -237,6 +241,16 @@ export default function Cart() {
                     >
                       <Trash2 size={18} />
                     </button>
+                  </div>
+                  
+                  {/* Special Instructions */}
+                  <div className="mt-[-1rem] bg-gray-50 rounded-b-3xl p-4 border border-t-0 border-black/[0.02]">
+                    <textarea 
+                      placeholder="Add special instructions for this item (e.g. no onions, extra spicy)..."
+                      className="w-full bg-white border border-gray-200 rounded-xl px-3 py-2 text-xs text-gray-700 placeholder-gray-400 focus:outline-none focus:border-[#F24E05] resize-none"
+                      rows={2}
+                    />
+                  </div>
                   </div>
                 ))}
               </div>
@@ -262,6 +276,34 @@ export default function Cart() {
                       <span className="font-bold text-gray-800">
                         ₦{deliveryFee.toFixed(2)}
                       </span>
+                    </div>
+
+                    <div className="flex justify-between text-gray-600 font-medium bg-orange-50 p-3 rounded-xl border border-orange-100">
+                      <span className="flex items-center gap-1.5 text-orange-600">
+                        <Clock size={16} /> Est. Delivery Time
+                      </span>
+                      <span className="font-bold text-gray-800">
+                        25 - 40 min
+                      </span>
+                    </div>
+
+                    {/* Promo Code Input */}
+                    <div className="border-t border-dashed border-gray-200 pt-4 pb-2">
+                      <div className="flex items-center gap-2">
+                        <div className="relative flex-grow">
+                          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                            <Tag size={14} />
+                          </div>
+                          <input
+                            type="text"
+                            placeholder="Promo code"
+                            className="w-full bg-gray-50 border border-gray-200 rounded-xl py-2 pl-9 pr-3 text-sm focus:outline-none focus:border-[#F24E05]"
+                          />
+                        </div>
+                        <button className="bg-gray-900 text-white px-4 py-2 rounded-xl text-sm font-bold hover:bg-black transition-colors cursor-pointer">
+                          Apply
+                        </button>
+                      </div>
                     </div>
 
                     {/* Delivery Address Input */}
